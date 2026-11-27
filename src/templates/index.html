@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Simulador Imobiliário Inteligente</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <!-- Ajustes específicos do campo de telefone -->
+    <style>
+        .telefone-container {
+            display: flex;
+            align-items: stretch;
+            width: 100%;
+            gap: 8px;
+            box-sizing: border-box;
+        }
+
+        .telefone-pais {
+            flex: 0 0 100px;
+            width: 100px;
+            min-width: 100px;
+        }
+
+        .telefone-pais-conteudo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            height: 48px;
+            padding: 0 6px;
+            box-sizing: border-box;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+        .telefone-bandeira {
+            display: block;
+            width: 26px;
+            height: 18px;
+            object-fit: cover;
+            flex: 0 0 auto;
+        }
+
+        #telefone_pais {
+            width: 48px;
+            min-width: 48px;
+            height: 44px;
+            padding: 0 2px;
+            border: 0;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 600;
+            color: #222222;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .telefone-numero-wrapper {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .telefone-numero-wrapper input {
+            width: 100%;
+            height: 48px;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 480px) {
+            .telefone-container {
+                gap: 6px;
+            }
+
+            .telefone-pais {
+                flex: 0 0 92px;
+                width: 92px;
+                min-width: 92px;
+            }
+
+            .telefone-pais-conteudo {
+                gap: 5px;
+            }
+
+            .telefone-bandeira {
+                width: 24px;
+                height: 17px;
+            }
+
+            #telefone_pais {
+                width: 44px;
+                min-width: 44px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Cabeçalho -->
+        <h1>SIMULADOR IMOBILIÁRIO INTELIGENTE</h1>
+
+        <p class="subtitulo">
+            Inteligência em Negócios Imobiliários
+        </p>
+
+        <!-- Formulário principal -->
+        <form id="simuladorForm">
+
+            <!-- Nome -->
+            <div class="campo-grupo">
+                <label for="nome">
+                    Nome do Cliente:
+                </label>
+
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Digite o nome completo"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <!-- Data de nascimento -->
+            <div class="campo-grupo">
+                <label for="data_nascimento">
+                    Data de Nascimento:
+                </label>
+
+                <input
+                    type="date"
+                    id="data_nascimento"
+                    name="data_nascimento"
+                    required
+                >
+            </div>
+
+            <!-- CPF -->
+            <div class="campo-grupo">
+                <label for="cpf">
+                    CPF:
+                </label>
+
+                <input
+                    type="text"
+                    id="cpf"
+                    name="cpf"
+                    placeholder="000.000.000-00"
+                    maxlength="14"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required
+                >
+
+                <small
+                    id="cpf_mensagem"
+                    class="telefone-mensagem"
+                    aria-live="polite"
+                ></small>
+            </div>
+
+            <!-- E-mail -->
+            <div class="campo-grupo">
+                <label for="email">
+                    E-mail do Cliente:
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="exemplo@email.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <small
+                    id="email_mensagem"
+                    class="telefone-mensagem"
+                    aria-live="polite"
+                ></small>
+            </div>
+
+            <!-- Telefone / WhatsApp -->
+            <div class="campo-grupo">
+                <label for="telefone">
+                    Telefone / WhatsApp:
+                </label>
+
+                <div class="telefone-container">
+
+                    <!-- País e bandeira -->
+                    <div class="telefone-pais">
+                        <label
+                            for="telefone_pais"
+                            class="sr-only"
+                        >
+                            País do telefone
+                        </label>
+
+                        <div class="telefone-pais-conteudo">
+                            <img
+                                id="telefone-bandeira"
+                                class="telefone-bandeira"
+                                src="{{ url_for('static', filename='flags/BR.svg') }}"
+                                alt="Bandeira do Brasil"
+                            >
+
+                            <select
+                                id="telefone_pais"
+                                name="telefone_pais"
+                                aria-label="País do telefone"
+                            >
+                                <option
+                                    value="BR"
+                                    selected
+                                    data-calling-code="55"
+                                    data-country-code="BR"
+                                >
+                                    BR
+                                </option>
+
+                                <option
+                                    value="US"
+                                    data-calling-code="1"
+                                    data-country-code="US"
+                                >
+                                    US
+                                </option>
+
+                                <option
+                                    value="CA"
+                                    data-calling-code="1"
+                                    data-country-code="CA"
+                                >
+                                    CA
+                                </option>
+
+                                <option
+                                    value="PT"
+                                    data-calling-code="351"
+                                    data-country-code="PT"
+                                >
+                                    PT
+                                </option>
+
+                                <option
+                                    value="AR"
+                                    data-calling-code="54"
+                                    data-country-code="AR"
+                                >
+                                    AR
+                                </option>
+
+                                <option
+                                    value="UY"
+                                    data-calling-code="598"
+                                    data-country-code="UY"
+                                >
+                                    UY
+                                </option>
+
+                                <option
+                                    value="PY"
+                                    data-calling-code="595"
+                                    data-country-code="PY"
+                                >
+                                    PY
+                                </option>
+
+                                <option
+                                    value="CL"
+                                    data-calling-code="56"
+                                    data-country-code="CL"
+                                >
+                                    CL
+                                </option>
+
+                                <option
+                                    value="CO"
+                                    data-calling-code="57"
+                                    data-country-code="CO"
+                                >
+                                    CO
+                                </option>
+
+                                <option
+                                    value="PE"
+                                    data-calling-code="51"
+                                    data-country-code="PE"
+                                >
+                                    PE
+                                </option>
+
+                                <option
+                                    value="MX"
+                                    data-calling-code="52"
+                                    data-country-code="MX"
+                                >
+                                    MX
+                                </option>
+
+                                <option
+                                    value="GB"
+                                    data-calling-code="44"
+                                    data-country-code="GB"
+                                >
+                                    GB
+                                </option>
+
+                                <option
+                                    value="IE"
+                                    data-calling-code="353"
+                                    data-country-code="IE"
+                                >
+                                    IE
+                                </option>
+
+                                <option
+                                    value="FR"
+                                    data-calling-code="33"
+                                    data-country-code="FR"
+                                >
+                                    FR
+                                </option>
+
+                                <option
+                                    value="DE"
+                                    data-calling-code="49"
+                                    data-country-code="DE"
+                                >
+                                    DE
+                                </option>
+
+                                <option
+                                    value="ES"
+                                    data-calling-code="34"
+                                    data-country-code="ES"
+                                >
+                                    ES
+                                </option>
+
+                                <option
+                                    value="IT"
+                                    data-calling-code="39"
+                                    data-country-code="IT"
+                                >
+                                    IT
+                                </option>
+
+                                <option
+                                    value="CH"
+                                    data-calling-code="41"
+                                    data-country-code="CH"
+                                >
+                                    CH
+                                </option>
+
+                                <option
+                                    value="AT"
+                                    data-calling-code="43"
+                                    data-country-code="AT"
+                                >
+                                    AT
+                                </option>
+
+                                <option
+                                    value="BE"
+                                    data-calling-code="32"
+                                    data-country-code="BE"
+                                >
+                                    BE
+                                </option>
+
+                                <option
+                                    value="NL"
+                                    data-calling-code="31"
+                                    data-country-code="31"
+                                >
+                                    NL
+                                </option>
+
+                                <option
+                                    value="AU"
+                                    data-calling-code="61"
+                                    data-country-code="AU"
+                                >
+                                    AU
+                                </option>
+
+                                <option
+                                    value="NZ"
+                                    data-calling-code="64"
+                                    data-country-code="NZ"
+                                >
+                                    NZ
+                                </option>
+
+                                <option
+                                    value="JP"
+                                    data-calling-code="81"
+                                    data-country-code="JP"
+                                >
+                                    JP
+                                </option>
+
+                                <option
+                                    value="CN"
+                                    data-calling-code="86"
+                                    data-country-code="CN"
+                                >
+                                    CN
+                                </option>
+
+                                <option
+                                    value="KR"
+                                    data-calling-code="82"
+                                    data-country-code="KR"
+                                >
+                                    KR
+                                </option>
+
+                                <option
+                                    value="IN"
+                                    data-calling-code="91"
+                                    data-country-code="IN"
+                                >
+                                    IN
+                                </option>
+
+                                <option
+                                    value="AE"
+                                    data-calling-code="971"
+                                    data-country-code="AE"
+                                >
+                                    AE
+                                </option>
+
+                                <option
+                                    value="IL"
+                                    data-calling-code="972"
+                                    data-country-code="IL"
+                                >
+                                    IL
+                                </option>
+
+                                <option
+                                    value="ZA"
+                                    data-calling-code="27"
+                                    data-country-code="ZA"
+                                >
+                                    ZA
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Número do telefone -->
+                    <div class="telefone-numero-wrapper">
+                        <input
+                            type="tel"
+                            id="telefone"
+                            name="telefone"
+                            placeholder="(11) 99999-9999"
+                            inputmode="tel"
+                            autocomplete="tel"
+                            maxlength="25"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Número E.164 -->
+                <input
+                    type="hidden"
+                    id="telefone_e164"
+                    name="telefone_e164"
+                    value=""
+                >
+
+                <!-- Mensagem de validação -->
+                <small
+                    id="telefone_mensagem"
+                    class="telefone-mensagem"
+                    aria-live="polite"
+                ></small>
+            </div>
+
+            <!-- Quantidade de pessoas -->
+            <div class="campo-grupo">
+                <label for="quantidade_pessoas">
+                    Quantidade de Pessoas:
+                </label>
+
+                <input
+                    type="number"
+                    id="quantidade_pessoas"
+                    name="quantidade_pessoas"
+                    min="1"
+                    step="1"
+                    value="1"
+                    required
+                >
+            </div>
+
+            <!-- Renda -->
+            <div class="campo-grupo">
+                <label for="renda">
+                    Renda Bruta Familiar (R$):
+                </label>
+
+                <input
+                    type="text"
+                    id="renda"
+                    name="renda"
+                    placeholder="Ex.: 8.800,00"
+                    inputmode="decimal"
+                    required
+                >
+            </div>
+
+            <!-- Valor do imóvel -->
+            <div class="campo-grupo">
+                <label for="valor_imovel">
+                    Valor do Imóvel (R$):
+                </label>
+
+                <input
+                    type="text"
+                    id="valor_imovel"
+                    name="valor_imovel"
+                    placeholder="Ex.: 350.000,00"
+                    inputmode="decimal"
+                    required
+                >
+            </div>
+
+            <!-- Tipo de imóvel -->
+            <div class="campo-grupo">
+                <label for="tipo_imovel">
+                    Tipo de Imóvel:
+                </label>
+
+                <select
+                    id="tipo_imovel"
+                    name="tipo_imovel"
+                    required
+                >
+                    <option
+                        value="novo"
+                        selected
+                    >
+                        Imóvel novo
+                    </option>
+                </select>
+            </div>
+
+            <!-- Posse de imóvel -->
+            <div class="campo-grupo">
+                <label for="possui_imovel">
+                    Possui imóvel residencial?
+                </label>
+
+                <select
+                    id="possui_imovel"
+                    name="possui_imovel"
+                    required
+                >
+                    <option
+                        value="nao"
+                        selected
+                    >
+                        Não
+                    </option>
+
+                    <option value="sim">
+                        Sim
+                    </option>
+                </select>
+            </div>
+
+            <!-- Linha de crédito -->
+            <div class="campo-grupo">
+                <label for="linha_credito">
+                    Linha de Crédito:
+                </label>
+
+                <select
+                    id="linha_credito"
+                    name="linha_credito"
+                    required
+                >
+                    <option
+                        value="MCMV FGTS"
+                        selected
+                    >
+                        Minha Casa Minha Vida — FGTS
+                    </option>
+
+                    <option value="MCMV SEM FGTS">
+                        Minha Casa Minha Vida — sem FGTS
+                    </option>
+
+                    <option value="SBPE">
+                        SBPE
+                    </option>
+                </select>
+            </div>
+
+            <!-- Sistema de amortização -->
+            <div class="campo-grupo">
+                <label for="sistema">
+                    Sistema de Amortização:
+                </label>
+
+                <select
+                    id="sistema"
+                    name="sistema"
+                    required
+                >
+                    <option
+                        value="SAC"
+                        selected
+                    >
+                        SAC
+                    </option>
+
+                    <option value="PRICE">
+                        PRICE
+                    </option>
+                </select>
+            </div>
+
+            <!-- Cidade -->
+            <div class="campo-grupo">
+                <label for="cidade">
+                    Cidade:
+                </label>
+
+                <select
+                    id="cidade"
+                    name="cidade"
+                    required
+                >
+                    <option
+                        value="São Paulo - SP"
+                        selected
+                    >
+                        São Paulo - SP
+                    </option>
+
+                    <option value="Guarulhos - SP">
+                        Guarulhos - SP
+                    </option>
+
+                    <option value="Osasco - SP">
+                        Osasco - SP
+                    </option>
+
+                    <option value="Santo André - SP">
+                        Santo André - SP
+                    </option>
+
+                    <option value="São Bernardo do Campo - SP">
+                        São Bernardo do Campo - SP
+                    </option>
+
+                    <option value="São Caetano do Sul - SP">
+                        São Caetano do Sul - SP
+                    </option>
+
+                    <option value="Diadema - SP">
+                        Diadema - SP
+                    </option>
+
+                    <option value="Mauá - SP">
+                        Mauá - SP
+                    </option>
+
+                    <option value="Mogi das Cruzes - SP">
+                        Mogi das Cruzes - SP
+                    </option>
+
+                    <option value="Suzano - SP">
+                        Suzano - SP
+                    </option>
+
+                    <option value="Itaquaquecetuba - SP">
+                        Itaquaquecetuba - SP
+                    </option>
+
+                    <option value="Taboão da Serra - SP">
+                        Taboão da Serra - SP
+                    </option>
+
+                    <option value="Carapicuíba - SP">
+                        Carapicuíba - SP
+                    </option>
+
+                    <option value="Barueri - SP">
+                        Barueri - SP
+                    </option>
+
+                    <option value="Embu das Artes - SP">
+                        Embu das Artes - SP
+                    </option>
+
+                    <option value="Cotia - SP">
+                        Cotia - SP
+                    </option>
+
+                    <option value="Embu-Guaçu - SP">
+                        Embu-Guaçu - SP
+                    </option>
+
+                    <option value="Francisco Morato - SP">
+                        Francisco Morato - SP
+                    </option>
+
+                    <option value="Franco da Rocha - SP">
+                        Franco da Rocha - SP
+                    </option>
+
+                    <option value="Itapecerica da Serra - SP">
+                        Itapecerica da Serra - SP
+                    </option>
+
+                    <option value="Jandira - SP">
+                        Jandira - SP
+                    </option>
+
+                    <option value="Juquitiba - SP">
+                        Juquitiba - SP
+                    </option>
+
+                    <option value="Mairiporã - SP">
+                        Mairiporã - SP
+                    </option>
+
+                    <option value="Pirapora do Bom Jesus - SP">
+                        Pirapora do Bom Jesus - SP
+                    </option>
+
+                    <option value="Ribeirão Pires - SP">
+                        Ribeirão Pires - SP
+                    </option>
+
+                    <option value="Rio Grande da Serra - SP">
+                        Rio Grande da Serra - SP
+                    </option>
+
+                    <option value="Salesópolis - SP">
+                        Salesópolis - SP
+                    </option>
+
+                    <option value="Santana de Parnaíba - SP">
+                        Santana de Parnaíba - SP
+                    </option>
+
+                    <option value="Vargem Grande Paulista - SP">
+                        Vargem Grande Paulista - SP
+                    </option>
+                </select>
+            </div>
+
+            <!-- Estado utilizado pela API -->
+            <input
+                type="hidden"
+                id="estado"
+                name="estado"
+                value="SP"
+            >
+
+            <!-- Envio -->
+            <button type="submit">
+                Simular Financiamento
+            </button>
+
+        </form>
+
+        <!-- Resultado da simulação -->
+        <div id="resultado"></div>
+
+        <!-- Impressão / PDF -->
+        <div
+            id="container-botao-imprimir"
+            class="container-botao-imprimir"
+        >
+            <button
+                type="button"
+                id="btn-imprimir"
+            >
+                Imprimir / Salvar PDF
+            </button>
+        </div>
+
+        <!-- Aviso legal -->
+        <div class="aviso-legal">
+            <p>
+                <strong>Observação:</strong>
+
+                Esta é uma simulação estimativa.
+                Os valores apresentados são referenciais e não
+                representam aprovação de crédito. As condições
+                definitivas da operação dependem da análise da
+                instituição financeira, do enquadramento da operação,
+                da documentação apresentada e das condições aplicáveis
+                no momento da contratação.
+            </p>
+        </div>
+
+        <!-- Rodapé profissional -->
+        <div class="rodape-corretora">
+            <div class="rodape-conteudo">
+
+                <!-- Dados profissionais -->
+                <div class="rodape-info">
+                    <p class="rodape-nome">
+                        <strong>Vanusa P. Gomes</strong>
+                        • Creci: 264927-F
+                    </p>
+
+                    <p class="rodape-cargo">
+                        Especialista em Vendas de Apartamentos
+                        em São Paulo
+                    </p>
+
+                    <p class="rodape-whatsapp">
+                        WhatsApp:
+
+                        <a
+                            href="https://wa.me/5511933330164"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            (11) 93333-0164
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Biblioteca de validação de telefone -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.12/bundle/libphonenumber-js.min.js"
+    ></script>
+
+    <!-- Atualização da bandeira e placeholder do telefone -->
+    <script>
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+                const seletorPais =
+                    document.getElementById("telefone_pais");
+
+                const bandeira =
+                    document.getElementById("telefone-bandeira");
+
+                const telefone =
+                    document.getElementById("telefone");
+
+                if (
+                    !seletorPais ||
+                    !bandeira ||
+                    !telefone
+                ) {
+                    return;
+                }
+
+                function atualizarBandeira() {
+                    const pais =
+                        seletorPais.value.toUpperCase();
+
+                    bandeira.src =
+                        "{{ url_for('static', filename='flags') }}/"
+                        + pais
+                        + ".svg";
+
+                    bandeira.alt =
+                        "Bandeira " + pais;
+
+                    if (pais === "BR") {
+                        telefone.placeholder =
+                            "(11) 99999-9999";
+                    } else {
+                        telefone.placeholder =
+                            "Digite o número";
+                    }
+                }
+
+                seletorPais.addEventListener(
+                    "change",
+                    atualizarBandeira
+                );
+
+                atualizarBandeira();
+            }
+        );
+    </script>
+
+    <!-- JavaScript principal do simulador -->
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+</body>
+
+</html>
