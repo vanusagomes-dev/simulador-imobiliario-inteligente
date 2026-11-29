@@ -720,7 +720,7 @@ button[type="submit"]:disabled {
 
     min-width: 200px;
 
-    text-align: left;
+    text-align: center;
 }
 
 .rodape-info p {
@@ -755,32 +755,6 @@ button[type="submit"]:disabled {
     text-decoration: underline;
 }
 
-.rodape-marcas {
-    display: flex;
-
-    flex: 0 0 auto;
-
-    align-items: center;
-    justify-content: flex-end;
-
-    gap: 10px;
-}
-
-.img-marca-selo {
-    width: auto;
-    height: 40px;
-
-    object-fit: contain;
-
-    background: transparent !important;
-
-    padding: 0 !important;
-
-    border: none !important;
-
-    box-shadow: none !important;
-}
-
 /* Responsividade */
 
 @media (max-width: 768px) {
@@ -791,7 +765,6 @@ button[type="submit"]:disabled {
     .container {
         max-width: 100%;
 
-        
         padding: 30px 20px;
     }
 
@@ -832,10 +805,6 @@ button[type="submit"]:disabled {
 
     .rodape-info {
         text-align: center;
-    }
-
-    .rodape-marcas {
-        justify-content: center;
     }
 }
 
@@ -1121,5 +1090,3 @@ button[type="submit"]:disabled {
         max-height: 28px !important;
     }
 }
-
-

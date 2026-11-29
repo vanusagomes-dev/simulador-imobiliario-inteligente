@@ -65,6 +65,12 @@ app = Flask(
 )
 
 
+# Chave secreta aleatória para assinatura das sessões Flask.
+# Usa SECRET_KEY do ambiente quando configurada; caso contrário,
+# gera uma nova chave a cada inicialização do servidor.
+app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
+
+
 PASTA_REPORTS = os.path.join(
     CAMINHO_PROJETO,
     "reports"
@@ -848,6 +854,4 @@ if __name__ == "__main__":
         port=5000,
         debug=True,
     )
-
-
     
