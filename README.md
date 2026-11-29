@@ -547,7 +547,7 @@ Meu objetivo é unir conhecimentos de Administração, mercado imobiliário e te
 
 *Projeto desenvolvido por Vanusa Pereira Gomes, integrando Administração, mercado imobiliário, programação e tecnologia na construção de soluções digitais.*
 
-📄 Licença: MIT.
+📄 **Licença:** [MIT](LICENSE).
 
 O arquivo LICENSE está disponível neste repositório no GitHub.
 
